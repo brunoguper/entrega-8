@@ -1,0 +1,64 @@
+
+---
+title: "Explorador mtcars: relación entre variables"
+author: "Bruno G"
+date: "`r format(Sys.Date(), '%d/%m/%Y')`"
+output:
+  ioslides_presentation:
+    widescreen: true
+    incremental: true
+---
+
+```{r}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(ggplot2)
+```
+
+
+#  1) Problema / Idea
+---
+A veces querés ver rápido cómo se relacionan dos variables.
+
+Sin código, con filtros, y con un resumen simple (correlación y regresión).
+
+
+#  2) Qué hace la app
+---
+Selección de X e Y (numéricas)
+
+Filtro por rango de X
+
+Color opcional por variable
+
+Opción de regresión lineal
+
+Salidas: gráfico + resumen + tabla
+
+---
+
+```{r}
+df <- mtcars
+cor(df$wt, df$mpg)
+```
+```{r}
+ggplot(df, aes(wt, mpg, color = factor(cyl))) +
+geom_point() +
+geom_smooth(method = "lm", se = FALSE) +
+labs(color = "cyl")
+```
+
+#  4) Valor para el usuario
+---
+
+Exploración rápida
+
+Detecta tendencias y outliers
+
+Útil para elegir variables antes de modelar
+
+#  5) Links
+---
+App Shiny: https://bageresec.shinyapps.io/my_shiny_app/
+
+
+
